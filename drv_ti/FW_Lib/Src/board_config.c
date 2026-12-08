@@ -1,5 +1,6 @@
 #include "board_config.h"
 #include "mcu_C2000F28003x_i2c.h"
+#include "mcu_C2000F28003x_spi.h"
 
 static uint16_t Tx_Data;
 static uint16_t Rx_Data;
@@ -37,4 +38,15 @@ i2c_obj_t i2c_inst[I2C_ID_MAX] = {
         },
         .method = &drv_i2c_method,        
     },
+};
+
+spi_obj_t spi_inst[SPI_ID_MAX] = {
+    [SPI_ID_A] = {
+        .ctx = {
+            .hw_cfg  = {
+                .base = SPIA_BASE,
+            },
+        },
+        .method = &drv_spi_method,
+    }
 };

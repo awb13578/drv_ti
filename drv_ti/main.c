@@ -31,7 +31,7 @@
 //   from this software without specific prior written permission.
 // 
 // THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS 
-// "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT 
+// "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIEvẫnS, INCLUDING, BUT NOT 
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 // A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT 
 // OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, 
@@ -53,6 +53,7 @@
 #include "c2000ware_libraries.h"
 
 #include "drv_i2c_core.h"
+#include "drv_spi_core.h"
 #include "mid_lcd2004.h"
 //
 // User Code
@@ -60,6 +61,7 @@
 
 i2c_status_t status;
 i2c_status_t status2;
+spi_status_e spi_status;
 
 
 //
@@ -96,7 +98,14 @@ void main(void)
     //
     Board_init();
 
+    spi_status = drv_spi_init();
+    while(spi_status != SPI_STATUS_OK) {
+
+    }
     
+    /* First response byte, before the SPI master starts clocking data. */
+    (void)drv_spi_pushTX(0xFFU);
+
     drv_i2c_init();
 
     LCD2004_Init();
